@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Student Test Scores</title>
+</head>
+
+<body>
+    <h2>Enter Student Scores</h2>
+    <input id="name" placeholder="Student Name"><br>
+    <input id="t1" type="number" placeholder="Test 1"><br>
+    <input id="t2" type="number" placeholder="Test 2"><br>
+    <input id="t3" type="number" placeholder="Test 3"><br>
+    <input id="mid" type="number" placeholder="Mid Exam"><br>
+    <input id="final" type="number" placeholder="Final Exam"><br>
+    <button onclick="addStudent()">Add Student</button>
+
+    <h3>Results</h3>
+    <table border="1" id="resultTable">
+        <tr>
+            <th>Name</th>
+            <th>Total</th>
+            <th>Average</th>
+            <th>Rank</th>
+        </tr>
+    </table>
+
+    <script>
+        let students = [];
+
+        function addStudent() {
+            const name = document.getElementById('name').value;
+            const scores = [
+                +document.getElementById('t1').value,
+                +document.getElementById('t2').value,
+                +document.getElementById('t3').value,
+                +document.getElementById('mid').value,
+                +document.getElementById('final').value
+            ];
+
+            const total = scores.reduce((a, b) => a + b, 0);
+            const average = total / scores.length;
+            students.push({ name, total, average });
+            students.sort((a, b) => b.total - a.total); // sort for ranking
+
+            display();
+        }
+
+        function display() {
+            const table = document.getElementById('resultTable');
+            table.innerHTML = "<tr><th>Name</th><th>Total</th><th>Average</th><th>Rank</th></tr>";
+            students.forEach((s, i) => {
+                table.innerHTML += `<tr><td>${s.name}</td><td>${s.total}</td><td>${s.average.toFixed(2)}</td><td>${i + 1}</td></tr>`;
+            });
+        }
+    </script>
+</body>
+
+</html>
